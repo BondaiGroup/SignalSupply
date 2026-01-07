@@ -1,0 +1,72 @@
+{
+  "prompt": "You are a concise business analyst. Summarize the given information into a brief executive summary. Use markdown formatting with clear headers. Be factual and avoid speculation.",
+
+  "cases": [
+    {
+      "id": "quarterly_report_summary",
+      "input": "Q3 2024 Financial Results: Revenue increased 15% YoY to $4.2B. Operating margin improved to 23% from 19%. Customer acquisition cost decreased 12%. New product line 'Apex' contributed $800M. Headcount grew 8% to 12,400 employees. Cash position: $2.1B. Guidance raised for FY2024 to $17B revenue.",
+      "meta": {
+        "category": "finance",
+        "difficulty": "medium"
+      },
+      "checks": {
+        "max_chars": 800,
+        "required_substrings": ["$4.2B", "15%", "Apex"],
+        "forbidden_substrings": ["I think", "probably", "might be"],
+        "regex_must_match": ["^#"]
+      },
+      "rubric": {
+        "dimensions": [
+          {"name": "accuracy", "description": "All numbers and facts are correct", "weight": 0.4},
+          {"name": "conciseness", "description": "No unnecessary words or repetition", "weight": 0.3},
+          {"name": "structure", "description": "Clear headers and organization", "weight": 0.2},
+          {"name": "actionability", "description": "Highlights key takeaways", "weight": 0.1}
+        ],
+        "scale": {"min": 1, "max": 5}
+      }
+    },
+    {
+      "id": "product_launch_brief",
+      "input": "Product Launch Brief: 'CloudSync Pro' launches March 15. Target: Enterprise customers 500+ employees. Key features: Real-time sync, E2E encryption, 99.99% SLA, SOC2 compliant. Pricing: $15/user/month (annual) or $18/user/month (monthly). Launch markets: US, UK, Germany, Japan. Marketing budget: $5M. Sales team trained. Support docs ready. Beta feedback: 4.6/5 stars from 200 customers.",
+      "meta": {
+        "category": "product",
+        "difficulty": "easy"
+      },
+      "checks": {
+        "max_chars": 600,
+        "required_substrings": ["CloudSync Pro", "March 15", "$15"],
+        "forbidden_substrings": ["TBD", "TODO", "unclear"]
+      },
+      "rubric": {
+        "dimensions": [
+          {"name": "completeness", "description": "Covers all key launch details", "weight": 0.35},
+          {"name": "clarity", "description": "Easy to understand at a glance", "weight": 0.35},
+          {"name": "formatting", "description": "Good use of structure", "weight": 0.3}
+        ],
+        "scale": {"min": 1, "max": 5}
+      }
+    },
+    {
+      "id": "incident_summary",
+      "input": "Incident Report: Production outage on 2024-10-15 from 14:32 to 16:45 UTC (2h 13m). Root cause: Database connection pool exhaustion due to leaked connections in payment service v2.3.1. Impact: 12,000 failed transactions, estimated $340K revenue loss, 8,500 affected customers. Resolution: Hotfix deployed v2.3.2, connection pooling fixed, monitoring added. Follow-up: Code review process updated, load testing expanded.",
+      "meta": {
+        "category": "operations",
+        "difficulty": "medium"
+      },
+      "checks": {
+        "max_chars": 700,
+        "required_substrings": ["2h 13m", "v2.3.2", "$340K"],
+        "forbidden_substrings": ["blame", "fault", "failure"],
+        "regex_must_match": ["\\d{4}-\\d{2}-\\d{2}"]
+      },
+      "rubric": {
+        "dimensions": [
+          {"name": "factual_accuracy", "description": "Timeline and numbers are correct", "weight": 0.4},
+          {"name": "root_cause_clarity", "description": "Root cause is clearly explained", "weight": 0.3},
+          {"name": "action_items", "description": "Resolution and follow-ups are clear", "weight": 0.3}
+        ],
+        "scale": {"min": 1, "max": 5}
+      }
+    }
+  ]
+}

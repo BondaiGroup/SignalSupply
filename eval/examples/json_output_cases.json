@@ -1,0 +1,45 @@
+{
+  "prompt": "You are a data extraction assistant. Extract structured information from the input and return ONLY valid JSON. No markdown, no explanation - just the JSON object.",
+
+  "cases": [
+    {
+      "id": "contact_extraction",
+      "input": "Please extract: John Smith is the CTO at TechCorp Inc. His email is john.smith@techcorp.com and phone is +1-555-123-4567. He's based in San Francisco, CA.",
+      "meta": {
+        "category": "extraction",
+        "expected_schema": "contact"
+      },
+      "checks": {
+        "must_be_json": true,
+        "required_substrings": ["john.smith@techcorp.com", "CTO", "TechCorp"],
+        "forbidden_substrings": ["```", "Here is", "json"]
+      }
+    },
+    {
+      "id": "event_extraction",
+      "input": "Extract event details: The Annual Tech Summit 2024 will be held on November 15-17 at the Moscone Center in San Francisco. Registration opens October 1st. Early bird price is $499, regular price $699. Expected attendance: 5000+.",
+      "meta": {
+        "category": "extraction",
+        "expected_schema": "event"
+      },
+      "checks": {
+        "must_be_json": true,
+        "required_substrings": ["November", "Moscone", "499"],
+        "max_chars": 500
+      }
+    },
+    {
+      "id": "product_specs",
+      "input": "Extract specs: The XR-500 laptop features a 15.6\" 4K OLED display, Intel i9-13900H processor, 32GB DDR5 RAM, 1TB NVMe SSD, NVIDIA RTX 4070 GPU. Weight: 2.1kg. Battery: 86Wh. Price: $2,499.",
+      "meta": {
+        "category": "extraction",
+        "expected_schema": "product"
+      },
+      "checks": {
+        "must_be_json": true,
+        "required_substrings": ["XR-500", "i9-13900H", "2499"],
+        "forbidden_substrings": ["```json", "```"]
+      }
+    }
+  ]
+}

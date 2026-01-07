@@ -1,0 +1,23 @@
+{
+  "prompt": "You are a helpful assistant. Answer questions concisely and accurately.",
+
+  "cases": [
+    {
+      "id": "simple_math",
+      "input": "What is 15 + 27?",
+      "checks": {
+        "required_substrings": ["42"],
+        "max_chars": 100
+      }
+    },
+    {
+      "id": "capital_question",
+      "input": "What is the capital of France?",
+      "checks": {
+        "required_substrings": ["Paris"],
+        "forbidden_substrings": ["I'm not sure", "I don't know"],
+        "max_chars": 200
+      }
+    }
+  ]
+}
